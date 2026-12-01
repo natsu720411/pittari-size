@@ -149,3 +149,11 @@ PPI判定は画質や印刷業者の入稿可否の保証ではない。
 - 既存のフォームや保存機能は折りたたまずそのまま保持し、熟練ユーザーの操作と自動テストを維持。
 - トップページとツール一覧に名刺・写真・ラベルPDFへの導線を追加。新たな薄いSEOページは作らず既存の説明を充実。
 - PWAのオフラインキャッシュに案内用JavaScriptを追加し、バージョンを更新。
+
+## Search Console公式APIの週次実測連携
+
+Google公式APIから毎週月曜の朝に直近28日と前28日のクリック・表示・CTR・平均掲載順位を取得する仕組みを `.github/workflows/gsc-weekly.yml` に追加しました。検索クエリ・ページ別の詳細はGitHub Actions Artifact `pittari-gsc-weekly` として保存します。取得にはGoogleサービスアカウントのGSC閲覧権限とRepository Secretが必要です。
+
+初回設定（JSON秘密鍵をチャットやGitHubのコードへ貼らないこと）：[docs/GSC_FREE_SETUP.md](docs/GSC_FREE_SETUP.md)
+
+GSC未接続のときはSEO監査は継続しますが、クリック・表示回数の実測を取得できたとは報告しません。Windsor.ai、GSC Wizardの有料サービスは使用しません。

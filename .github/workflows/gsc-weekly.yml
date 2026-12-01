@@ -1,0 +1,68 @@
+name: Google Search Console weekly official data
+
+on:
+  schedule:
+    # Mondays 08:40 JST; the ChatGPT weekly SEO task runs later that day
+    - cron: '40 23 * * 0'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/gsc-weekly.yml'
+      - 'scripts/gsc-weekly.py'
+      - 'scripts/tests/test_gsc_weekly.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pittari-gsc-weekly
+  cancel-in-progress: false
+
+jobs:
+  gsc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test official GSC report logic without credentials
+        run: python -m unittest discover -s scripts/tests -p 'test_gsc_weekly.py' -v
+      - name: Check Google authentication
+        id: auth
+        env:
+          SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -n "$SERVICE_ACCOUNT_JSON" ]; then
+            echo 'configured=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'configured=false' >> "$GITHUB_OUTPUT"
+            {
+              echo '## Google Search Console 認証設定待ち'
+              echo 'テストは成功しましたが実データは未取得です。'
+              echo '「docs/GSC_FREE_SETUP.md」に従い、サービスアカウントの閲覧権限と Repository Secret GOOGLE_SERVICE_ACCOUNT_JSON を設定してください。'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Install official Google token support
+        if: steps.auth.outputs.configured == 'true'
+        run: python -m pip install 'google-auth>=2,<3' 'requests>=2.31,<3'
+      - name: Fetch actual Search Console data
+        if: steps.auth.outputs.configured == 'true'
+        id: fetch
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: https://pittari-size.vercel.app/
+          REPORT_DIR: reports
+        run: python scripts/gsc-weekly.py
+      - name: Upload weekly SEO data
+        if: steps.fetch.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pittari-gsc-weekly
+          path: |
+            reports/gsc-weekly.md
+            reports/gsc-weekly.json
+          retention-days: 21
+          if-no-files-found: error
