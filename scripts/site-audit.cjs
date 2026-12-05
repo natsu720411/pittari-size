@@ -76,5 +76,6 @@ for(const file of jsfiles){
 const appBytes=fs.statSync(path.join(root,"assets/app.js")).size,cssBytes=fs.statSync(path.join(root,"assets/style.css")).size;
 if(appBytes>80000)warnings.push("App JS size over 80KB");
 if(cssBytes>60000)warnings.push("CSS size over 60KB");
+try{const core=require("../assets/extra-core.cjs");if(Math.abs(core.weight(210,297,80,100)-498.96)>1e-8||core.lines(210,297,10,5,true).length!==95||core.lines(210,297,10,5,false).length!==56)errors.push("Extra tool geometry mismatch");let rejected=false;try{core.lines(210,297,110,5,true)}catch(e){rejected=true}if(!rejected)errors.push("Invalid margin accepted")}catch(e){errors.push("Extra tool test: "+e.message)}
 console.log(JSON.stringify({pages,htmlPages:allHtml.length,linksChecked:links,jsFilesChecked:jsfiles.length,mainJsKB:Math.round(appBytes/1024),cssKB:Math.round(cssBytes/1024),errors,warnings},null,2));
 if(errors.length)process.exitCode=1;

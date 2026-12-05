@@ -1,4 +1,4 @@
-const CACHE="pittari-shell-20261122-v7";
+const CACHE="pittari-shell-20261205-v8";
 const CORE=["/","/paper/","/envelope/","/tools/","/tools/units/","/tools/dpi/","/tools/fold-simulator/","/tools/label-print/","/tools/print-pdf/","/assets/app.js","/assets/home.js","/assets/label-print.js","/assets/pdf-vector.js","/assets/pdf-layout-v2.js","/assets/print-editor.js","/assets/print-guide.js","/assets/fold-simulator.js","/assets/style.css","/favicon.svg","/offline/"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));
