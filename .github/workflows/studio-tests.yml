@@ -1,0 +1,23 @@
+name: Studio PDF and image tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --omit=optional --no-audit --no-fund
+      - run: npm run test:studio
+      - run: node scripts/site-audit.cjs
+      - run: npm run build
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/studio-browser.cjs

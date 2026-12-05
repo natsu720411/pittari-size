@@ -1,7 +1,7 @@
 # SEO・Search Console・広告の準備
 
 ## 現在の状態
-- Search Consoleはユーザーが所有権確認済み。クリック・表示回数などの実数値は現在取得できていないため、数値や改善結果を推測しない。
+- Search Consoleはユーザーが所有権確認済み。Google公式APIの週次レポート取得は2026-12-02に成功確認済み。詳細の数値と検索語はActionsのレポートで確認し、確認できない改善結果を推測しない。
 - サイトマップは https://pittari-size.vercel.app/sitemap.xml 。掲載URL数はGoogleのインデックス登録数ではない。
 - ブラウザ内で計算・PDF生成を行い、写真をサイトのサーバーに送信しない。
 - 広告タグ・トラッキングタグは追加しない。広告主IDやads.txtは正式に取得してから設定する。
@@ -21,3 +21,8 @@
 - 読み込み速度はGitHub ActionsのLighthouseで計測する。LCPやCLSなど実ユーザーデータとは区別する。
 
 参考：https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+
+## 広告申請前の確認（2026-12-05）
+- 新規PDF・画像処理はブラウザ内。ライブラリはビルド時に取得し同一オリジンから配信する。
+- 有料API、広告ID、計測タグは追加していない。AdSense承認・GA4等の連携は所有者の設定を要する。
+- 広告表示はダウンロード操作と明確に区別し、誤クリックを誘発しない。個人情報を含む文書ページへの計測は慎重に設計する。

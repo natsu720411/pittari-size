@@ -1,0 +1,13 @@
+{
+  "name": "pittari-size",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-static.cjs",
+    "test:studio": "node --test scripts/studio.test.cjs"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "4.10.38"
+  }
+}

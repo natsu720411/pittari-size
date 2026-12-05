@@ -9,7 +9,7 @@ if(uniqueUrls.size!==urls.length)errors.push("Duplicate sitemap URL");
 let pages=0,links=0;
 function walk(dir){
  const result=[];for(const item of fs.readdirSync(dir,{withFileTypes:true})){
-  if(item.name===".git"||item.name==="node_modules")continue;
+  if(item.name===".git"||item.name==="node_modules"||item.name==="dist")continue;
   const full=path.join(dir,item.name);
   if(item.isDirectory())result.push(...walk(full));
   else if(item.name==="index.html")result.push(full);
@@ -77,5 +77,6 @@ const appBytes=fs.statSync(path.join(root,"assets/app.js")).size,cssBytes=fs.sta
 if(appBytes>80000)warnings.push("App JS size over 80KB");
 if(cssBytes>60000)warnings.push("CSS size over 60KB");
 try{const core=require("../assets/extra-core.cjs");if(Math.abs(core.weight(210,297,80,100)-498.96)>1e-8||core.lines(210,297,10,5,true).length!==95||core.lines(210,297,10,5,false).length!==56)errors.push("Extra tool geometry mismatch");let rejected=false;try{core.lines(210,297,110,5,true)}catch(e){rejected=true}if(!rejected)errors.push("Invalid margin accepted")}catch(e){errors.push("Extra tool test: "+e.message)}
+try{const g=require("../assets/studio-core.cjs");if(g.pages("3,1-2",3).join()!=="2,0,1"||g.fit(200,100,100,100).h!==50||g.tiles(420,594,10,5).nx!==3)errors.push("Studio geometry mismatch")}catch(e){errors.push("Studio geometry test: "+e.message)}
 console.log(JSON.stringify({pages,htmlPages:allHtml.length,linksChecked:links,jsFilesChecked:jsfiles.length,mainJsKB:Math.round(appBytes/1024),cssKB:Math.round(cssBytes/1024),errors,warnings},null,2));
 if(errors.length)process.exitCode=1;
