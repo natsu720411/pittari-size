@@ -179,3 +179,9 @@ GSC未接続のときはSEO監査は継続しますが、クリック・表示�
 - 共通フッターにダーク表示切り替えを追加。印刷用の図は白のまま。GSC実測の候補ページに具体例・関連リンクを補強。
 - 新規ブラウザテストをUbuntu 24.04に固定し、PDF切り取り・ベクターサイズ・QR・テーマを検査。GA4・AdSenseは未設定。
 - サイトマップ122ページ。
+
+## 2026-12-26 検索・スマホ印刷の更新
+
+- npm run build で scripts/prepare.cjs が配信用の app.js と home.js に操作補助と集計を結合する。静的ファイルの確認は dist を配信して行う。npm run test:studio は検索・リンク・ビルド設定の回帰テストも実行する。
+- GA4_MEASUREMENT_ID にサイト専用の G- で始まる公開測定IDを指定すると、フッターで同意後に計測開始。search_empty は入力終了から1.1秒後の分類、pdf_created は生成したPDF、save_click は保存操作を集計する。category と tool_path はイベント単位。端末への保存完了は判定しない。検索内容やファイル名は送らない。端末の件数はプライバシーページで確認・削除できる。
+- RAKUTEN_A4_URL、RAKUTEN_L_URL、RAKUTEN_LABEL_URL は各用紙の楽天公式アフィリエイト発行URL（hb.afl.rakuten.co.jp または a.afl.rakuten.co.jp）。指定したページのみ広告表記付きで表示。ADSENSE_CLIENT_ID は ca-pub- と16桁の数字で所有権確認用メタタグのみ。配信タグは含まない。変更後に再ビルドする。秘密鍵は使用しない。

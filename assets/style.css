@@ -223,3 +223,28 @@ html[data-theme=dark] :is(.btn,.search button){background:#176b57;color:#fff}htm
 html[data-theme=dark] :is(.sheet-front,.sheet-back,.diagram-paper,.diagram-envelope,.photo-sample,.overlay-visual,.fold-diagram,.quality-preview){color:#175748;background:#fff}html[data-theme=dark] :is(.sheet-front small,.sheet-back small,.photo-sample small,.quality-preview small){color:#415e56}
 html[data-theme=dark] .studio-drop.active{background:#365746}html[data-theme=dark] .favorite-toggle[aria-pressed=true]{background:#54471c;color:#fff3be}
 @media print{html[data-theme=dark]{color-scheme:light;--ink:#111;--muted:#333;--bg:#fff;--teal:#145b4c;--surface:#fff;--panel:#f5f5f5;--line:#ccc}.theme-toggle{display:none}}
+
+/* Measurement and print controls */
+.measure-panel{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:14px;min-width:0;grid-column:1/-1;overflow-wrap:anywhere}
+.measure-panel :is(h2,p){width:100%;margin:0}
+.measure-panel :is(button,select),#file-list button{min-height:44px;min-width:44px;width:auto;max-width:100%;padding:8px 12px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;font:inherit;cursor:pointer}
+.measure-panel button:hover,#file-list button:hover{background:#13997720}
+.measure-panel output{font-weight:700}
+.scale-sheet{display:grid;place-items:center;background:#15987930;border:1px solid currentColor;overflow:visible;font-size:12px}
+.screen-rule{position:relative;max-width:none;flex:none;height:42px;margin:10px;border-top:1px solid currentColor}
+.screen-rule span{position:absolute;transform:translateX(-50%);font:12px monospace;text-align:center}
+.screen-rule span:before{content:"";display:block;width:1px;height:var(--tick);background:currentColor;margin:auto}
+.measure-panel:has(.screen-rule){overflow:auto}
+#file-list{overflow-wrap:anywhere;padding-inline-start:1.2em}
+#file-list button{margin:3px}
+.mobile-tab-nav[hidden]{display:none!important}
+@media(max-width:740px){
+ .studio-form,.studio-form>*{min-width:0;max-width:100%}
+ .studio-form :is(input,select,button),.measure-panel select,#siteSearch,#globalSearchInput{font-size:16px;min-height:44px}
+ .studio-form canvas{max-width:100%;height:auto}
+ .studio-form :is(input,button,select),.studio-downloads a{scroll-margin-block:90px}
+ .mobile-tab-nav .mobile-tab{min-height:46px}
+ .global-search-results{max-height:55dvh;overflow-y:auto}
+ .home-page .cards .card{min-width:0;overflow-wrap:anywhere}
+}
+@media print{.measure-panel,.mobile-tab-nav{display:none!important}}
